@@ -1,0 +1,30 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration
+  ai:
+    model:
+      chat: google-genai
+      embedding:
+        text: google-genai
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemini-3.8-flash}
+          response-mime-type: application/json
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            model: ${GEMINI_EMBED_MODEL:gemini-embedding-001}
+            dimensions: 1536
+    openai:
+      api-key: ${OPENAI_COMPAT_API_KEY}
+      base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com}
+      chat:
+        model: ${OPENAI_COMPAT_CHAT_MODEL:gpt-4o-mini}
+
+policyqa:
+  chat:
+    default-model: ${MULTI_PROVIDER_DEFAULT_MODEL:gemini:gemini-3.8-flash}
+    available-models: ${MULTI_PROVIDER_CHAT_MODELS:gemini:gemini-3.8-flash,gemini:gemini-2.5-flash,openai:gpt-4o-mini,openai:gpt-4.1-mini}

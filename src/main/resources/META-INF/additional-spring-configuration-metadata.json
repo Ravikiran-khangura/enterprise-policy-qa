@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "name": "spring.ai.google",
+      "description": "Spring AI Google provider settings."
+    },
+    {
+      "name": "spring.ai.google.genai",
+      "description": "Spring AI Google Gemini chat and embedding settings."
+    },
+    {
+      "name": "spring.ai.google.genai.chat",
+      "description": "Google Gemini chat model settings."
+    },
+    {
+      "name": "spring.ai.google.genai.embedding",
+      "description": "Google Gemini embedding settings."
+    },
+    {
+      "name": "spring.ai.google.genai.embedding.text",
+      "description": "Google Gemini text embedding settings."
+    },
+    {
+      "name": "spring.ai.openai",
+      "type": "org.springframework.ai.openai.OpenAiChatProperties",
+      "description": "Spring AI OpenAI-compatible model settings used by the optional Maven profile."
+    },
+    {
+      "name": "spring.security.oauth2.resourceserver.jwt",
+      "description": "OIDC issuer settings for the production OAuth2 resource server."
+    },
+    {
+      "name": "policyqa.security",
+      "description": "Application security settings."
+    }
+  ],
+  "properties": [
+    { "name": "spring.ai.model.chat", "type": "java.lang.String", "description": "Selected Spring AI chat provider." },
+    { "name": "spring.ai.model.embedding.text", "type": "java.lang.String", "description": "Selected Spring AI text embedding provider." },
+    { "name": "spring.ai.google.genai.api-key", "type": "java.lang.String", "description": "Google Gemini API key." },
+    { "name": "spring.ai.google.genai.chat.model", "type": "java.lang.String", "description": "Google Gemini chat model ID." },
+    { "name": "spring.ai.google.genai.chat.response-mime-type", "type": "java.lang.String", "description": "Google Gemini response MIME type." },
+    { "name": "spring.ai.google.genai.embedding.api-key", "type": "java.lang.String", "description": "Google Gemini embedding API key." },
+    { "name": "spring.ai.google.genai.embedding.text.model", "type": "java.lang.String", "description": "Google Gemini text embedding model ID." },
+    { "name": "spring.ai.google.genai.embedding.text.dimensions", "type": "java.lang.Integer", "description": "Google Gemini embedding vector width." },
+    { "name": "spring.ai.openai.api-key", "type": "java.lang.String", "description": "API key for the OpenAI-compatible endpoint." },
+    { "name": "spring.ai.openai.base-url", "type": "java.lang.String", "description": "Base URL for the OpenAI-compatible endpoint." },
+    { "name": "spring.ai.openai.chat.model", "type": "java.lang.String", "description": "Chat model for the OpenAI-compatible endpoint." },
+    { "name": "spring.ai.openai.embedding.model", "type": "java.lang.String", "description": "Embedding model for the OpenAI-compatible endpoint." },
+    { "name": "spring.ai.openai.embedding.dimensions", "type": "java.lang.Integer", "description": "Embedding dimensions for the OpenAI-compatible endpoint." },
+    { "name": "spring.security.oauth2.resourceserver.jwt.issuer-uri", "type": "java.lang.String", "description": "OIDC issuer used to validate production bearer tokens." },
+    { "name": "policyqa.security.jwt-audience", "type": "java.lang.String", "description": "Required audience claim for production bearer tokens." },
+    { "name": "policyqa.storage.local-root", "type": "java.lang.String", "description": "Local filesystem root for policy object storage." },
+    { "name": "policyqa.chat.available-models", "type": "java.util.List<java.lang.String>", "description": "Comma-separated chat model IDs enabled for selection in the Q&A interface." },
+    { "name": "policyqa.chat.default-model", "type": "java.lang.String", "description": "Default chat model selected in the Q&A interface." },
+    { "name": "policyqa.embedding.model-name", "type": "java.lang.String", "description": "Embedding model name." },
+    { "name": "policyqa.embedding.dimensions", "type": "java.lang.Integer", "description": "Embedding dimensions." },
+    { "name": "policyqa.embedding.batch-size", "type": "java.lang.Integer", "description": "Embedding batch size." },
+    { "name": "policyqa.embedding.max-retries", "type": "java.lang.Integer", "description": "Maximum embedding retries." },
+    { "name": "policyqa.embedding.initial-backoff-ms", "type": "java.lang.Long", "description": "Initial embedding retry backoff in milliseconds." },
+    { "name": "policyqa.chunking.target-tokens", "type": "java.lang.Integer", "description": "Target chunk token count." },
+    { "name": "policyqa.chunking.max-tokens", "type": "java.lang.Integer", "description": "Maximum chunk token count." },
+    { "name": "policyqa.chunking.overlap-tokens", "type": "java.lang.Integer", "description": "Chunk overlap token count." },
+    { "name": "policyqa.retrieval.top-k", "type": "java.lang.Integer", "description": "Final retrieval result count." },
+    { "name": "policyqa.retrieval.candidate-limit", "type": "java.lang.Integer", "description": "Candidate retrieval limit." },
+    { "name": "policyqa.retrieval.min-cosine-threshold", "type": "java.lang.Double", "description": "Minimum cosine similarity threshold." },
+    { "name": "policyqa.retrieval.rrf-k", "type": "java.lang.Integer", "description": "Reciprocal rank fusion k value." },
+    { "name": "policyqa.retrieval.hnsw-ef-search", "type": "java.lang.Integer", "description": "pgvector HNSW ef_search value." },
+    { "name": "policyqa.retrieval.hnsw-max-scan-tuples", "type": "java.lang.Integer", "description": "Maximum HNSW scan tuples." },
+    { "name": "policyqa.retrieval.iterative-scan", "type": "java.lang.String", "description": "pgvector iterative scan mode." },
+    { "name": "policyqa.cache.response-ttl", "type": "java.time.Duration", "description": "Response cache TTL." },
+    { "name": "policyqa.cache.embedding-ttl", "type": "java.time.Duration", "description": "Embedding cache TTL." },
+    { "name": "policyqa.cache.lock-ttl", "type": "java.time.Duration", "description": "Distributed lock TTL." },
+    { "name": "policyqa.cache.job-status-ttl", "type": "java.time.Duration", "description": "Ingestion job status TTL." },
+    { "name": "policyqa.rate-limit.requests-per-minute", "type": "java.lang.Integer", "description": "Requests allowed per minute." }
+  ]
+}

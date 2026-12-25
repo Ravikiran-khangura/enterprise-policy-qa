@@ -1,0 +1,20 @@
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding:
+        text: openai
+    openai:
+      api-key: ${OPENAI_COMPAT_API_KEY}
+      base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com}
+      chat:
+        model: ${OPENAI_COMPAT_CHAT_MODEL:gpt-4o-mini}
+      embedding:
+        model: ${OPENAI_COMPAT_EMBED_MODEL:text-embedding-3-small}
+        dimensions: 1536
+
+policyqa:
+  chat:
+    available-models: ${OPENAI_COMPAT_CHAT_MODELS:${spring.ai.openai.chat.model}}
+  embedding:
+    model-name: ${OPENAI_COMPAT_EMBED_MODEL:text-embedding-3-small}

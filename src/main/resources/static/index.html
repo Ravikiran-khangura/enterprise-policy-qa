@@ -1,0 +1,183 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Policy Desk — Enterprise Policy Q&A</title>
+  <style>
+    :root{color-scheme:light;--ink:#17231d;--muted:#738078;--line:#e5eae5;--paper:#fff;--canvas:#f5f7f4;--green:#1f6949;--green-dark:#164d36;--mint:#eaf4ed;--gold:#b2792c;--red:#b64b44;--shadow:0 16px 42px rgba(27,49,35,.07);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1380px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em;font-size:17px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:17px}.brand small{display:block;color:var(--muted);font-weight:500;font-size:10px;letter-spacing:.09em;text-transform:uppercase;margin-top:3px}.top-actions{display:flex;align-items:center;gap:15px}.api-status{display:flex;align-items:center;gap:8px;color:#466150;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#43a675;box-shadow:0 0 0 3px #e5f3ea}.avatar{height:34px;width:34px;border-radius:50%;background:#e6eee7;color:var(--green-dark);display:grid;place-items:center;font-weight:700}.layout{max-width:1380px;margin:auto;padding:34px 28px 60px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px}.sidebar{padding-top:8px}.workspace-label{font-size:10px;letter-spacing:.13em;color:#9aa49c;text-transform:uppercase;font-weight:700;margin:0 0 15px 12px}.nav{display:grid;gap:5px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 13px;color:#68756c;text-decoration:none;border-radius:10px;font-weight:600}.nav a:hover,.nav a.active{background:#e8f1e9;color:var(--green-dark)}.nav-icon{width:18px;text-align:center;font-size:16px}.side-note{margin-top:30px;padding:16px;background:#edf3ed;border:1px solid #e2ebe3;border-radius:14px;color:#65746a;font-size:12px;line-height:1.6}.side-note strong{display:block;color:#334b3b;margin-bottom:5px}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;gap:20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-size:10px;font-weight:800;margin-bottom:8px}.welcome h1{font-size:30px;letter-spacing:-.045em;margin:0 0 7px}.welcome p{margin:0;color:var(--muted);font-size:13px}.date-label{color:var(--muted);font-size:12px;white-space:nowrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 10px rgba(27,49,35,.025)}.stat{padding:18px 20px;display:flex;align-items:center;justify-content:space-between}.stat-label{font-size:12px;color:var(--muted);margin-bottom:7px}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.04em}.stat-icon{height:39px;width:39px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}.columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.9fr);gap:18px;align-items:start}.card{padding:20px;margin-bottom:18px}.card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.card-heading h2{font-size:15px;margin:0 0 5px;letter-spacing:-.02em}.card-heading p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.subtle{font-size:11px;color:var(--muted)}.btn{border:0;border-radius:9px;background:var(--green);color:#fff;padding:10px 14px;font-weight:650;transition:.15s}.btn:hover{background:var(--green-dark);transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}.btn.secondary{background:#f1f5f1;color:#45564a;border:1px solid var(--line)}.btn.secondary:hover{background:#e8efe9}.btn.small{font-size:11px;padding:7px 10px}.field{display:grid;gap:7px;margin-bottom:13px}.field label{font-size:11px;font-weight:700;color:#526157}.field input,.field select,.field textarea{width:100%;border:1px solid #dce4dd;border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6fa487;box-shadow:0 0 0 3px #e7f2e9}.field textarea{resize:vertical;min-height:105px;line-height:1.5}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.check-row{display:flex;gap:18px;margin:0 0 15px;color:#5f6c62;font-size:11px}.check-row label{display:flex;align-items:center;gap:6px}.check-row input{accent-color:var(--green)}.dropzone{border:1px dashed #bdcfc0;border-radius:11px;background:#fbfdfb;padding:16px;text-align:center;color:#708077;font-size:11px;margin-bottom:14px}.dropzone input{max-width:100%;font-size:11px}.dropzone strong{display:block;color:#3d5846;margin-bottom:5px}.form-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.notice{display:none;padding:10px 12px;border-radius:9px;margin:12px 0;font-size:12px;line-height:1.5}.notice.show{display:block}.notice.success{background:#edf7f0;color:#2e6844}.notice.error{background:#fff0ef;color:#9f3f38}.notice.info{background:#eef4f7;color:#456474}.policy-list{display:grid;gap:0}.policy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;padding:14px 0;border-top:1px solid #edf0ed;align-items:center}.policy-row:first-child{border-top:0;padding-top:1px}.policy-title{font-weight:700;margin-bottom:5px}.policy-meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;background:#edf5ef;color:#397350;font-size:10px;font-weight:700;white-space:nowrap}.badge.inactive{background:#f1f2f0;color:#7b827d}.empty{text-align:center;padding:27px 10px;color:#78847b;font-size:12px;line-height:1.6}.empty span{font-size:24px;display:block;margin-bottom:8px}.ask-card{background:#173b2b;color:#fff;border:0;overflow:hidden;position:relative}.ask-card:after{content:"";position:absolute;right:-48px;top:-72px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.045)}.ask-card .card-heading,.ask-card form{position:relative;z-index:1}.ask-card .card-heading h2{font-size:17px}.ask-card .card-heading p{color:#b6c9bc}.ask-card .field label{color:#d3e0d7}.ask-card .field input,.ask-card .field select,.ask-card .field textarea{background:#214b37;border-color:#3c624c;color:#fff}.ask-card .field input::placeholder,.ask-card .field textarea::placeholder{color:#abc1b1}.ask-card .btn{background:#b8dfc1;color:#183c2a}.ask-card .btn:hover{background:#d0ead6}.answer{display:none;margin-top:16px;background:#f8fbf8;color:var(--ink);border-radius:11px;padding:15px;position:relative;z-index:1}.answer.show{display:block}.answer-status{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--green);margin-bottom:8px}.answer-text{font-size:13px;line-height:1.65;white-space:pre-wrap}.citation{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:#617168;line-height:1.5}.citation strong{color:#345b41}.answer-meta{margin-top:10px;color:#88938b;font-size:10px}.job-progress{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #cfe1d3;border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:7px}@keyframes spin{to{transform:rotate(360deg)}}.footer{font-size:10px;color:#a0aaa2;text-align:center;padding:7px 0 0}.toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;background:#203d2c;color:white;border-radius:10px;box-shadow:var(--shadow);font-size:12px;display:none;z-index:10}.toast.show{display:block}
+    @media(max-width:980px){.layout{grid-template-columns:190px minmax(0,1fr);gap:20px}.columns{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:15px}}
+    @media(max-width:680px){.topbar{height:62px;padding:0 16px}.api-status span:last-child{display:none}.layout{display:block;padding:24px 15px 40px}.sidebar{display:none}.welcome{align-items:flex-start;flex-direction:column;gap:10px}.welcome h1{font-size:26px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.columns{display:block}.card{padding:17px}.two-fields{grid-template-columns:1fr 1fr}.policy-row{grid-template-columns:1fr auto}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">P</div><div>Policy Desk<small>Enterprise knowledge</small></div></div>
+    <div class="top-actions"><label class="subtle" for="access-token">Access token</label><input id="access-token" type="password" autocomplete="off" placeholder="Optional for local use" aria-label="OIDC access token"><div class="api-status"><i class="dot"></i><span>API connected</span></div><div class="avatar" title="Policy workspace">PD</div></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="workspace-label">Workspace</p>
+      <nav class="nav"><a class="active" href="#overview"><span class="nav-icon">⌂</span>Overview</a><a href="#policies"><span class="nav-icon">▤</span>Policy library</a><a href="#upload"><span class="nav-icon">＋</span>Add a policy</a><a href="#ask"><span class="nav-icon">✳</span>Ask a question</a></nav>
+      <div class="side-note"><strong>Grounded answers</strong>Answers are generated from active policies and include citations so you can verify the source.</div>
+    </aside>
+    <main class="main" id="overview">
+      <section class="welcome"><div><div class="eyebrow">Policy operations</div><h1>Good day. Find the right answer.</h1><p>Manage your policy library and get cited answers from your documents.</p></div><div class="date-label" id="today"></div></section>
+      <section class="stats" aria-label="Workspace summary"><div class="stat"><div><div class="stat-label">Policies in library</div><div class="stat-value" id="policy-count">—</div></div><div class="stat-icon">▤</div></div><div class="stat"><div><div class="stat-label">Active policies</div><div class="stat-value" id="active-count">—</div></div><div class="stat-icon">✓</div></div><div class="stat"><div><div class="stat-label">Knowledge status</div><div class="stat-value" style="font-size:17px" id="knowledge-status">Checking</div></div><div class="stat-icon">✳</div></div></section>
+      <div class="columns">
+        <div>
+          <section class="card" id="upload">
+            <div class="card-heading"><div><h2>Add a policy document</h2><p>Upload a policy to extract, index, and make it searchable.</p></div><span class="subtle">PDF · DOCX · Markdown · TXT</span></div>
+            <form id="upload-form">
+              <div class="dropzone"><strong>Choose a policy file</strong><input id="policy-file" name="file" type="file" accept=".pdf,.md,.markdown,.txt,.doc,.docx,.html,.htm" required></div>
+              <div class="two-fields"><div class="field"><label for="policy-code">Policy code</label><input id="policy-code" required maxlength="64" placeholder="e.g. HR-LEAVE-001"></div><div class="field"><label for="policy-title">Policy title</label><input id="policy-title" required maxlength="256" placeholder="e.g. Global Leave Policy"></div></div>
+              <div class="two-fields"><div class="field"><label for="department">Department</label><input id="department" required maxlength="64" placeholder="e.g. Human Resources"></div><div class="field"><label for="effective-from">Effective from</label><input id="effective-from" type="date"></div></div>
+              <div class="check-row"><label><input id="auto-activate" type="checkbox" checked> Activate when ready</label><label><input id="incremental" type="checkbox" checked> Reuse unchanged sections</label></div>
+              <div class="form-footer"><button class="btn" id="upload-button" type="submit">Upload and index</button><span class="subtle">Supported size is configured by your server.</span></div>
+              <div class="notice" id="upload-notice" role="status"></div><div class="job-progress" id="job-progress" aria-live="polite"></div>
+            </form>
+          </section>
+          <section class="card" id="policies">
+            <div class="card-heading"><div><h2>Policy library</h2><p>Active versions available to answer questions.</p></div><button class="btn secondary small" id="refresh-policies" type="button">↻ Refresh</button></div>
+            <div class="policy-list" id="policy-list"><div class="empty"><span>▤</span>Loading policies…</div></div>
+          </section>
+        </div>
+        <section class="card ask-card" id="ask">
+          <div class="card-heading"><div><h2>Ask your policies</h2><p>Ask in plain language. Answers are grounded in the policy library.</p></div><span aria-hidden="true">✳</span></div>
+          <form id="question-form">
+            <div class="field"><label for="question">Your question</label><textarea id="question" required maxlength="2000" placeholder="For example: How much paid parental leave is available?"></textarea></div>
+            <div class="two-fields"><div class="field"><label for="ask-department">Department filter <span style="font-weight:400">(optional)</span></label><input id="ask-department" maxlength="64" placeholder="Any department"></div><div class="field"><label for="as-of-date">Policy date <span style="font-weight:400">(optional)</span></label><input id="as-of-date" type="date"></div></div>
+            <div class="field"><label for="chat-model">Chat model</label><select id="chat-model" required><option value="">Loading available models…</option></select><span class="subtle" style="color:#b6c9bc">Choose a model enabled for the active provider. Configure more choices with the provider's chat-model list setting.</span></div>
+            <button class="btn" id="ask-button" type="submit">Ask a question <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="answer" id="answer" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="footer">Policy Desk · Answers should be verified against the cited policy before action.</div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  let accessToken = '';
+  $('#access-token').addEventListener('input', (event) => { accessToken = event.target.value.trim(); });
+  const api = {
+    async request(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
+      const response = await fetch(url, {...options, headers});
+      if (!response.ok) {
+        let message = `Request failed (${response.status})`;
+        try { const body = await response.json(); message = body.detail || body.message || message; } catch (_) { /* response may not be JSON */ }
+        throw new Error(message);
+      }
+      if (response.status === 204) return null;
+      return response.json();
+    }
+  };
+  const formatDate = (value) => value ? new Date(`${value}T00:00:00`).toLocaleDateString(undefined, {year:'numeric',month:'short',day:'numeric'}) : '—';
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function showNotice(element, message, type = 'info') { element.textContent = message; element.className = `notice show ${type}`; }
+  function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3200); }
+
+  async function loadPolicies() {
+    const list = $('#policy-list');
+    try {
+      const policies = await api.request('/api/v1/policies');
+      const active = policies.filter(policy => policy.status === 'ACTIVE').length;
+      $('#policy-count').textContent = policies.length;
+      $('#active-count').textContent = active;
+      $('#knowledge-status').textContent = active ? 'Ready' : 'Needs policies';
+      list.innerHTML = policies.length ? policies.map(policy => `
+        <article class="policy-row">
+          <div><div class="policy-title">${escapeHtml(policy.title || policy.policyCode)}</div><div class="policy-meta"><span>${escapeHtml(policy.policyCode)}</span><span>·</span><span>${escapeHtml(policy.department || 'Unassigned')}</span><span>·</span><span>v${escapeHtml(policy.activeVersionNumber ?? '—')}</span><span>·</span><span>Effective ${formatDate(policy.effectiveFrom)}</span></div></div>
+          <span class="badge ${policy.status === 'ACTIVE' ? '' : 'inactive'}">${escapeHtml(policy.status || 'UNKNOWN')}</span>
+        </article>`).join('') : '<div class="empty"><span>▤</span>Your policy library is empty.<br>Upload a document to get started.</div>';
+    } catch (error) {
+      $('#policy-count').textContent = '—'; $('#active-count').textContent = '—'; $('#knowledge-status').textContent = 'Unavailable';
+      list.innerHTML = `<div class="empty">Could not load policies: ${escapeHtml(error.message)}</div>`;
+    }
+  }
+
+  async function checkHealth() {
+    try { await api.request('/actuator/health'); $('.api-status span:last-child').textContent = 'API connected'; }
+    catch (_) { $('.api-status span:last-child').textContent = 'API unavailable'; $('.dot').style.background = '#c65b50'; $('#knowledge-status').textContent = 'Unavailable'; }
+  }
+
+  async function loadChatModels() {
+    const selector = $('#chat-model');
+    try {
+      const response = await api.request('/api/v1/qa/models');
+      selector.innerHTML = response.models.map(model => `<option value="${escapeHtml(model)}"${model === response.defaultModel ? ' selected' : ''}>${escapeHtml(model)}${model === response.defaultModel ? ' · default' : ''}</option>`).join('');
+      if (!response.models.length) throw new Error('No chat models are configured.');
+    } catch (error) {
+      selector.innerHTML = '<option value="">Model list unavailable</option>';
+      selector.disabled = true;
+      showToast(`Could not load chat models: ${error.message}`);
+    }
+  }
+
+  async function pollJob(jobId) {
+    const progress = $('#job-progress');
+    for (let attempt = 0; attempt < 90; attempt++) {
+      const job = await api.request(`/api/v1/ingestion-jobs/${encodeURIComponent(jobId)}`);
+      const stage = job.stage ? job.stage.toLowerCase() : 'queued';
+      progress.innerHTML = `<span class="spinner"></span>Indexing policy · ${escapeHtml(job.status)}${job.stage ? ` · ${escapeHtml(stage)}` : ''}${job.totalChunks ? ` · ${job.embeddedChunks}/${job.totalChunks} sections embedded` : ''}`;
+      if (job.status === 'SUCCEEDED') { progress.textContent = 'Policy indexed successfully.'; showNotice($('#upload-notice'), 'Your policy is indexed and available in the library.', 'success'); await loadPolicies(); return; }
+      if (['FAILED','CANCELLED'].includes(job.status)) throw new Error(job.errorMessage || `Ingestion ${job.status.toLowerCase()}.`);
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+    progress.textContent = `Indexing is taking longer than expected. Check job ${jobId} for status.`;
+  }
+
+  $('#upload-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('#upload-button'), notice = $('#upload-notice'), progress = $('#job-progress');
+    const file = $('#policy-file').files[0];
+    if (!file) return;
+    button.disabled = true; button.textContent = 'Uploading…'; progress.textContent = '';
+    notice.className = 'notice';
+    const metadata = {
+      title: $('#policy-title').value.trim(), department: $('#department').value.trim(),
+      effectiveFrom: $('#effective-from').value || null, effectiveTo: null,
+      autoActivate: $('#auto-activate').checked, incremental: $('#incremental').checked,
+      uploadedBy: 'policy-desk'
+    };
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('metadata', new Blob([JSON.stringify(metadata)], {type:'application/json'}));
+    try {
+      const code = $('#policy-code').value.trim();
+      const result = await api.request(`/api/v1/policies/${encodeURIComponent(code)}/versions`, {method:'POST', body:formData});
+      showNotice(notice, result.message || `Policy version ${result.versionNumber} accepted.`, 'success');
+      if (result.jobId) await pollJob(result.jobId); else await loadPolicies();
+      $('#upload-form').reset(); $('#auto-activate').checked = true; $('#incremental').checked = true;
+    } catch (error) { showNotice(notice, error.message, 'error'); progress.textContent = ''; }
+    finally { button.disabled = false; button.innerHTML = 'Upload and index'; }
+  });
+
+  $('#question-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('#ask-button'), resultPanel = $('#answer');
+    button.disabled = true; button.innerHTML = '<span class="spinner"></span>Searching policies…';
+    resultPanel.className = 'answer show'; resultPanel.innerHTML = '<div class="answer-text"><span class="spinner"></span>Finding relevant policy guidance…</div>';
+    const payload = {question:$('#question').value.trim(), department:$('#ask-department').value.trim() || null, asOfDate:$('#as-of-date').value || null, model:$('#chat-model').value};
+    try {
+      const result = await api.request('/api/v1/qa/ask', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const citations = (result.citations || []).map((citation, index) => `<div class="citation"><strong>[${index + 1}] ${escapeHtml(citation.policyTitle || citation.policyCode)} · v${escapeHtml(citation.versionNumber)}</strong><br>${escapeHtml(citation.sectionPath || 'Policy section')} · Effective ${formatDate(citation.effectiveFrom)}${citation.pageStart ? ` · page ${escapeHtml(citation.pageStart)}${citation.pageEnd && citation.pageEnd !== citation.pageStart ? `–${escapeHtml(citation.pageEnd)}` : ''}` : ''}<br>${escapeHtml(citation.excerpt || '')}</div>`).join('');
+      resultPanel.innerHTML = `<div class="answer-status">${escapeHtml(String(result.status || 'Answer').replaceAll('_',' '))}</div><div class="answer-text">${escapeHtml(result.answer || 'No answer was returned.')}</div>${citations || '<div class="citation">No policy citations were returned for this answer.</div>'}<div class="answer-meta">${result.meta?.model ? `Model: ${escapeHtml(result.meta.model)} · ` : ''}${result.meta?.latencyMs != null ? `${escapeHtml(result.meta.latencyMs)} ms` : ''}${result.meta?.cacheHit ? ' · Cached response' : ''}</div>`;
+    } catch (error) { resultPanel.innerHTML = `<div class="answer-status">Could not answer</div><div class="answer-text">${escapeHtml(error.message)}</div>`; }
+    finally { button.disabled = false; button.innerHTML = 'Ask a question <span aria-hidden="true">→</span>'; }
+  });
+
+  $('#refresh-policies').addEventListener('click', loadPolicies);
+  $('#today').textContent = new Intl.DateTimeFormat(undefined, {weekday:'short',month:'long',day:'numeric',year:'numeric'}).format(new Date());
+  $('#effective-from').value = new Date().toISOString().slice(0,10);
+  checkHealth(); loadPolicies(); loadChatModels();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+spring:
+  ai:
+    model:
+      chat: google-genai
+      embedding:
+        text: google-genai
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemini-3.8-flash}
+          response-mime-type: application/json
+          # Note: Do NOT set temperature, top-p, or top-k on Gemini 3.6+ / 3.8 models.
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            model: ${GEMINI_EMBED_MODEL:gemini-embedding-001}
+            dimensions: 1536
+
+policyqa:
+  chat:
+    available-models: ${GEMINI_CHAT_MODELS:${spring.ai.google.genai.chat.model},gemini-2.5-flash}

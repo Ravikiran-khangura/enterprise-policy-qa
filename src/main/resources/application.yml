@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: enterprise-policy-qa
+  threads:
+    virtual:
+      enabled: true
+  profiles:
+    default: gemini-dev
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5433/policyqa}
+    username: ${DB_USERNAME:policyqa}
+    password: ${DB_PASSWORD:policyqa}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+policyqa:
+  storage:
+    local-root: ${POLICY_STORAGE_ROOT:./data/policy-objects}
+  embedding:
+    model-name: ${POLICY_EMBED_MODEL:gemini-embedding-001}
+    dimensions: 1536
+    batch-size: 50
+    max-retries: 4
+    initial-backoff-ms: 500
+  chunking:
+    target-tokens: 420
+    max-tokens: 900
+    overlap-tokens: 80
+  retrieval:
+    top-k: 8
+    candidate-limit: 30
+    min-cosine-threshold: 0.45
+    rrf-k: 60
+    hnsw-ef-search: 100
+    hnsw-max-scan-tuples: 20000
+    iterative-scan: relaxed_order
+  cache:
+    response-ttl: PT24H
+    embedding-ttl: P7D
+    lock-ttl: PT5M
+    job-status-ttl: PT24H
+  rate-limit:
+    requests-per-minute: 30

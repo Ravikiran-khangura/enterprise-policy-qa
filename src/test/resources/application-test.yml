@@ -1,0 +1,13 @@
+spring:
+  ai:
+    google:
+      genai:
+        api-key: test-dummy-key
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+policyqa:
+  embedding:
+    model-name: test-embedding
+    dimensions: 1536
