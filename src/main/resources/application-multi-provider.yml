@@ -21,10 +21,15 @@ spring:
     openai:
       api-key: ${OPENAI_COMPAT_API_KEY}
       base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com/v1}
+      timeout: 30s
+      max-retries: 0
       chat:
         model: ${OPENAI_COMPAT_CHAT_MODEL:gpt-4o-mini}
 
 policyqa:
+  provider:
+    gemini:
+      timeout-ms: ${GEMINI_HTTP_TIMEOUT_MS:30000}
   chat:
     default-model: ${MULTI_PROVIDER_DEFAULT_MODEL:gemini:gemini-3.8-flash}
-    available-models: ${MULTI_PROVIDER_CHAT_MODELS:gemini:gemini-3.8-flash,gemini:gemini-2.5-flash,openai:gpt-4o-mini,openai:gpt-4.1-mini}
+    available-models: ${MULTI_PROVIDER_CHAT_MODELS:gemini:gemini-3.8-flash}

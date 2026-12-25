@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.net.SocketTimeoutException;
+import java.io.InterruptedIOException;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
@@ -185,12 +187,31 @@ public class PolicyQaService {
                 .build();
 
         long llmStart = System.nanoTime();
-        ModelQaPayload payload = selectedChatClient.prompt()
-                .options(ChatOptions.builder().model(providerModel))
-                .user(request.question())
-                .advisors(ragAdvisor)
-                .call()
-                .entity(ModelQaPayload.class);
+                ModelQaPayload payload;
+                try {
+                        payload = selectedChatClient.prompt()
+                                        .options(ChatOptions.builder().model(providerModel))
+                                        .user(request.question())
+                                        .advisors(ragAdvisor)
+                                        .call()
+                                        .entity(ModelQaPayload.class);
+                }
+                catch (RuntimeException ex) {
+                        if (hasTimeoutCause(ex)) {
+                                throw new AiProviderTimeoutException("The selected AI provider did not respond in time. Please retry or choose another model.", ex);
+                        }
+                        com.google.genai.errors.ApiException googleException = findCause(ex, com.google.genai.errors.ApiException.class);
+                        if (googleException != null && googleException.code() == 429) {
+                                throw new AiProviderQuotaException("The Gemini API is busy or has reached its quota. Wait briefly or choose another model.", ex);
+                        }
+                        if (googleException != null && googleException.code() >= 500) {
+                                throw new AiProviderUnavailableException("The Gemini API is temporarily unavailable. Please retry or choose another model.", ex);
+                        }
+                        if (googleException != null && googleException.code() == 404) {
+                                throw new AiProviderModelException("The selected Gemini model is unavailable. Choose a currently supported model.", ex);
+                        }
+                        throw ex;
+                }
         metrics.recordQaStageLatency("llm", (System.nanoTime() - llmStart) / 1_000_000L);
 
         AnswerStatus status = (payload != null && payload.status() != null)
@@ -226,6 +247,24 @@ public class PolicyQaService {
         return response;
     }
 
+        private static boolean hasTimeoutCause(Throwable error) {
+                for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+                        if (cause instanceof SocketTimeoutException || cause instanceof InterruptedIOException) {
+                                return true;
+                        }
+                }
+                return false;
+        }
+
+        private static <T extends Throwable> T findCause(Throwable error, Class<T> type) {
+                for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+                        if (type.isInstance(cause)) {
+                                return type.cast(cause);
+                        }
+                }
+                return null;
+        }
+
     public record ModelQaPayload(
             AnswerStatus status,
             String answer,
@@ -237,4 +276,28 @@ public class PolicyQaService {
             super(message);
         }
     }
+
+        public static class AiProviderTimeoutException extends RuntimeException {
+                public AiProviderTimeoutException(String message, Throwable cause) {
+                        super(message, cause);
+                }
+        }
+
+        public static class AiProviderUnavailableException extends RuntimeException {
+                public AiProviderUnavailableException(String message, Throwable cause) {
+                        super(message, cause);
+                }
+        }
+
+        public static class AiProviderQuotaException extends RuntimeException {
+                public AiProviderQuotaException(String message, Throwable cause) {
+                        super(message, cause);
+                }
+        }
+
+        public static class AiProviderModelException extends RuntimeException {
+                public AiProviderModelException(String message, Throwable cause) {
+                        super(message, cause);
+                }
+        }
 }

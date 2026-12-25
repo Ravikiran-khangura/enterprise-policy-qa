@@ -23,4 +23,4 @@ spring:
 
 policyqa:
   chat:
-    available-models: ${VERTEX_CHAT_MODELS:${spring.ai.google.genai.chat.model},gemini-2.5-flash}
+    available-models: ${VERTEX_CHAT_MODELS:${spring.ai.google.genai.chat.model}}

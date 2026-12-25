@@ -32,6 +32,14 @@
     {
       "name": "policyqa.security",
       "description": "Application security settings."
+    },
+    {
+      "name": "policyqa.provider",
+      "description": "AI provider request controls."
+    },
+    {
+      "name": "policyqa.provider.gemini",
+      "description": "Gemini HTTP request controls."
     }
   ],
   "properties": [
@@ -50,6 +58,7 @@
     { "name": "spring.ai.openai.embedding.dimensions", "type": "java.lang.Integer", "description": "Embedding dimensions for the OpenAI-compatible endpoint." },
     { "name": "spring.security.oauth2.resourceserver.jwt.issuer-uri", "type": "java.lang.String", "description": "OIDC issuer used to validate production bearer tokens." },
     { "name": "policyqa.security.jwt-audience", "type": "java.lang.String", "description": "Required audience claim for production bearer tokens." },
+    { "name": "policyqa.provider.gemini.timeout-ms", "type": "java.lang.Integer", "description": "Gemini HTTP request timeout in milliseconds." },
     { "name": "policyqa.storage.local-root", "type": "java.lang.String", "description": "Local filesystem root for policy object storage." },
     { "name": "policyqa.chat.available-models", "type": "java.util.List<java.lang.String>", "description": "Comma-separated chat model IDs enabled for selection in the Q&A interface." },
     { "name": "policyqa.chat.default-model", "type": "java.lang.String", "description": "Default chat model selected in the Q&A interface." },

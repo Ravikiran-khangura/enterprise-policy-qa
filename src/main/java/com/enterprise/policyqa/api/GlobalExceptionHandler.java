@@ -56,6 +56,38 @@ public class GlobalExceptionHandler {
         return detail;
     }
 
+    @ExceptionHandler(PolicyQaService.AiProviderTimeoutException.class)
+    public ProblemDetail handleProviderTimeout(PolicyQaService.AiProviderTimeoutException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.GATEWAY_TIMEOUT, ex.getMessage());
+        detail.setTitle("AI Provider Timed Out");
+        detail.setType(URI.create("https://policyqa.enterprise/errors/provider-timeout"));
+        return detail;
+    }
+
+    @ExceptionHandler(PolicyQaService.AiProviderQuotaException.class)
+    public ProblemDetail handleProviderQuota(PolicyQaService.AiProviderQuotaException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
+        detail.setTitle("AI Provider Usage Limit");
+        detail.setType(URI.create("https://policyqa.enterprise/errors/provider-rate-limited"));
+        return detail;
+    }
+
+    @ExceptionHandler(PolicyQaService.AiProviderUnavailableException.class)
+    public ProblemDetail handleProviderUnavailable(PolicyQaService.AiProviderUnavailableException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        detail.setTitle("AI Provider Unavailable");
+        detail.setType(URI.create("https://policyqa.enterprise/errors/provider-unavailable"));
+        return detail;
+    }
+
+    @ExceptionHandler(PolicyQaService.AiProviderModelException.class)
+    public ProblemDetail handleProviderModelUnavailable(PolicyQaService.AiProviderModelException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY, ex.getMessage());
+        detail.setTitle("AI Model Unavailable");
+        detail.setType(URI.create("https://policyqa.enterprise/errors/model-unavailable"));
+        return detail;
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidation(MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult().getFieldErrors().stream()
