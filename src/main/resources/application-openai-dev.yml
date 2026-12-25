@@ -6,7 +6,7 @@ spring:
         text: openai
     openai:
       api-key: ${OPENAI_COMPAT_API_KEY}
-      base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com}
+      base-url: ${OPENAI_COMPAT_BASE_URL:https://api.openai.com/v1}
       chat:
         model: ${OPENAI_COMPAT_CHAT_MODEL:gpt-4o-mini}
       embedding:

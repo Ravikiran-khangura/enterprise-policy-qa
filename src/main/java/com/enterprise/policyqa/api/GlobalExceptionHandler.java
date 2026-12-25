@@ -1,6 +1,7 @@
 package com.enterprise.policyqa.api;
 
 import com.enterprise.policyqa.retrieval.PolicyQaService;
+import com.openai.errors.RateLimitException;
 import java.net.URI;
 import java.util.NoSuchElementException;
 import org.springframework.http.HttpStatus;
@@ -41,6 +42,17 @@ public class GlobalExceptionHandler {
         ProblemDetail detail = ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
         detail.setTitle("Rate Limit Exceeded");
         detail.setType(URI.create("https://policyqa.enterprise/errors/rate-limited"));
+        return detail;
+    }
+
+    @ExceptionHandler(RateLimitException.class)
+    public ProblemDetail handleOpenAiRateLimit(RateLimitException ex) {
+        ProblemDetail detail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.TOO_MANY_REQUESTS,
+                "The OpenAI API account has reached a usage limit. Check its billing balance and rate limits, then retry."
+        );
+        detail.setTitle("AI Provider Usage Limit");
+        detail.setType(URI.create("https://policyqa.enterprise/errors/provider-rate-limited"));
         return detail;
     }
 
